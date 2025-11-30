@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Career Path Cybersecurity{% endblock %}
+{% block content %}
+
+<div class="container">
+    <h1>Career Path Cybersecurity</h1>
+
+    <div id="startScreen">
+        <p>Jawab pertanyaan berikut untuk mendapatkan rekomendasi karir di bidang Cybersecurity!</p>
+        <button id="startBtn">Mulai Pertanyaan</button>
+
+        <div id="reviewsSection">
+            <h2>💬 Ulasan Pengguna</h2>
+            <div id="reviewsContainer">Memuat ulasan...</div>
+        </div>
+    </div>
+
+    <form id="careerForm" style="display: none;">
+
+        <!-- 🔹 Progress bar baru -->
+        <div class="progress-container"
+            style="width:100%; background:#1f2937; border-radius:8px; height:8px; margin-bottom:20px;">
+            <div id="progressBar"
+                style="width:0%; height:8px; background:#00c6ff; border-radius:8px; transition:width 0.3s;"></div>
+        </div>
+        <p id="progressText"
+            style="text-align:right; color:#9ca3af; font-size:0.9em; margin-top:-10px; margin-bottom:20px;"></p>
+        <!-- 🔹 Akhir progress bar -->
+
+        <!-- Pertanyaan muncul di sini -->
+        <div id="questionContainer"></div>
+
+        <div class="nav-buttons">
+            <button type="button" id="prevBtn" style="display:none;">Sebelumnya</button>
+            <button type="button" id="nextBtn">Berikutnya</button>
+        </div>
+
+    </form>
+
+
+
+    <div id="result"></div>
+</div>
+
+<div id="reviewSection" style="display:none;">
+    <h2>Beri Ulasan Anda</h2>
+    <form id="reviewForm">
+        <label for="rating">Rating (1–5):</label>
+        <input type="number" id="rating" name="rating" min="1" max="5" required><br><br>
+
+        <label for="comment">Komentar:</label><br>
+        <textarea id="comment" name="comment" rows="4" cols="50" placeholder="Tulis pendapat Anda..."
+            required></textarea><br><br>
+
+        <input type="text" id="username" name="username" placeholder="Nama Anda (opsional)">
+        <br><br>
+
+        <button type="submit">Kirim Review</button>
+    </form>
+
+    <div id="reviewResult"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+{% endblock %}

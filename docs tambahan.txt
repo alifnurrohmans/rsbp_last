@@ -1,0 +1,47 @@
+1. yes no dalam pertanyaan
+2. validasi pakar! (langsung ke gpt, gemini, claude dll coba dulu) (hasil graph) 
+dan data pendukung lainnya dari berbagai sumber!
+3. hasil kebenaran dari LLM hasil gemininya
+
+fokusin validasi dari graphnya, karena itu akan jadi input LLM gemini itu
+
+
+// mas kurnia : 
+1. dpt rekomendasi karir dan learning path dari ml (evaluasi akurasi) (batasin maksimal 3-5 karir dan learning path)
+2. prompt engineering untuk penjelasan (evaluasi bert score)
+3. input karir + learning path nya menggunakan LLM untuk mendapatkan 
+resource url latihannya detail tiap dari skillnya dan subab nya
+misal : 
+networking
+-> level 1 : topologi 
+-> level 2 : wifi (url tempat belajarnya)
+-> dll 
+
+(levelnya juga dibatasin)
+
+jadi nanti bakal jadi graph neural network sesuai level"
+jadi cyper seed query (create)(dinamis)
+
+tombol : lihat graph karirmu (tampilkan peta pembelajaran karir mu!) (pake library)
+
+
+1. User isi data (mis. minat, background, tujuan karir).
+
+2. Backend memanggil LLM → generate struktur career graph (karir, skill, subskill, resource).
+
+3. Backend hapus semua graph lama  → lalu buat graph baru dari hasil LLM di Neo4j.
+
+4. Frontend menampilkan graph hasil terbaru di tombol “Lihat Graph Karirmu”.
+5. ditambahkan tampilkan hasilnya dengan prompt engineering agar bagus dan prompt engineering nya juga dinamis 
+
+#hasil dari user ini, dibatasin 1-3 karir paling cocok buat user nya aja
+#input karir + learning path nya menggunakan LLM untuk mendapatkan 
+resource url latihannya detail tiap dari skillnya dan subab nya
+misal : 
+networking
+-> level 1 : topologi 
+-> level 2 : wifi (url tempat belajarnya)
+-> dll 
+
+
+

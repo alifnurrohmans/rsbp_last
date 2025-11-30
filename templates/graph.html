@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Peta Karirmu — Cybersecurity{% endblock %}
+{% block content %}
+
+
+
+<div class="container" style="max-width:1100px; margin: 16px auto; height: 80vh;">
+    <h2 style="text-align:center;">🕸️ Peta Karir Kamu</h2>
+    <div style="margin:10px 0;font-size:14px;">
+        <span style="color:#0ea5e9;">●</span> User&nbsp;&nbsp;
+        <span style="color:#f59e0b;">●</span> Career&nbsp;&nbsp;
+        <span style="color:#22c55e;">●</span> Skill&nbsp;&nbsp;
+        <span style="color:#6366f1;">■</span> Tool&nbsp;&nbsp;
+        <span style="color:#ec4899;">◆</span> Cert
+    </div>
+    <div style="margin-top:12px; color:#a8b3c3;">
+        <p>Session: <strong id="sessionId">{{ session }}</strong></p>
+        <p>Tip: klik node untuk detail. Drag untuk menyusun ulang.</p>
+    </div>
+    <div id="graphBox" style="height: inherit;"></div>
+
+</div>
+
+<script src="https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js"></script>
+<script>
+    const session = "{{ session }}";
+    const container = document.getElementById('graphBox');
+
+    fetch('/graph_data?session=' + encodeURIComponent(session))
+        .then(res => res.json())
+        .then(data => {
+            const nodes = new vis.DataSet(data.nodes.map(n => {
+                let color = "#3b82f6"; // default
+                if (n.group === 'user') color = "#0ea5e9"; // biru terang
+                if (n.group === 'career') color = "#f59e0b"; // oranye
+                if (n.group === 'skill') color = "#22c55e"; // hijau
+                if (n.group === 'tool') color = "#6366f1"; // ungu
+                if (n.group === 'cert') color = "#ec4899"; // pink
+                return {
+                    id: n.id,
+                    label: n.label,
+                    title: n.title,
+                    color
+                };
+            }));
+
+            const edges = new vis.DataSet(data.edges);
+
+            const network = new vis.Network(container, {
+                nodes,
+                edges
+            }, {
+                nodes: {
+                    shape: 'dot',
+                    size: 16,
+                    font: {
+                        color: '#fff'
+                    }
+                },
+                edges: {
+                    color: {
+                        color: '#9ca3af'
+                    }
+                },
+                physics: {
+                    stabilization: true
+                },
+                interaction: {
+                    hover: true
+                }
+            });
+
+        }).catch(err => {
+            container.innerHTML = "<p style='color:salmon; padding: 12px'>Gagal memuat graph: " + err.message +
+                "</p>";
+        });
+</script>
+
+{% endblock %}

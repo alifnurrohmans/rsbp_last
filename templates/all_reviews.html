@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Semua Review — CyberCareerPath{% endblock %}
+{% block content %}
+
+<div class="container">
+    <h2 style="text-align:center;">💬 Semua Review Pengguna</h2>
+    <p style="text-align:center; color:#9ca3af;">Berikut semua ulasan dari pengguna aplikasi Career Path Cybersecurity.
+    </p>
+
+    <div id="reviewsList" class="review-list"
+        style="margin-top:20px; padding:20px; background:rgba(255,255,255,0.05); border-radius:12px;">
+        <p>Memuat semua review...</p>
+    </div>
+</div>
+
+<script>
+    async function loadAllReviews() {
+        try {
+            const res = await fetch("/reviews_all_data");
+            const data = await res.json();
+
+            const container = document.getElementById("reviewsList");
+            if (!data.length) {
+                container.innerHTML = "<p>Belum ada review.</p>";
+                return;
+            }
+
+            let html = "";
+            data.forEach((r, idx) => {
+                const stars = "⭐".repeat(r.rating);
+                html += `
+          <div class="review-item fade" style="margin-bottom:16px;">
+            <p><strong>${r.user}</strong> (${stars})</p>
+            <p>${r.comment}</p>
+            <small style="color:#94a3b8;">${new Date(r.created_at).toLocaleString()}</small>
+            <hr style="border-color:rgba(255,255,255,0.1);">
+          </div>
+        `;
+            });
+
+            container.innerHTML = html;
+        } catch (err) {
+            console.error(err);
+            document.getElementById("reviewsList").innerHTML =
+                "<p style='color:red;'>Gagal memuat review.</p>";
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadAllReviews);
+</script>
+
+{% endblock %}

@@ -1,0 +1,291 @@
+/* ===== Global page background (static) ===== */
+:root {
+    --overlay-color: rgba(0, 0, 0, 0.55);
+    /* gelapkan agar teks terbaca */
+}
+
+
+/* full-screen background */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    /* gunakan background image dari folder static */
+    background-image: url('/static/images/bg1.jpg');
+    background-size: cover;
+    /* penuh dan crop bila perlu */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* keep fixed saat scroll (opsional) */
+
+    /* lapisan warna gelap agar kontras */
+    background-color: #0f1724;
+    /* fallback */
+    color: #f0f0f0;
+}
+
+
+/* === Container utama (tanpa transparansi) === */
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background-color: #1a1f2e;
+    /* warna solid, bisa ubah ke abu/putih sesuai tema */
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    color: #f0f0f0;
+}
+
+nav {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease;
+}
+
+nav:hover {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.questions label {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.questions label:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #00c6ff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0072ff;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+#result {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+.fade {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#reviewSection {
+    /* margin-top: 40px; */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+#reviewForm input,
+#reviewForm textarea {
+    margin: auto;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+}
+
+#reviewForm button {
+    width: 100%;
+    background: #00c6ff;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#reviewForm button:hover {
+    background: #0072ff;
+}
+
+.review-list {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.review-item {
+    margin-bottom: 10px;
+}
+
+.review-item p {
+    margin: 4px 0;
+}
+
+.back-btn {
+    background-color: #4ade80;
+    color: #000;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #22c55e;
+}
+
+/* === Pertanyaan === */
+.questions {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease;
+}
+
+.question-img {
+    width: 50%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    color: #fff;
+}
+
+.question-number {
+    font-weight: bold;
+    color: #a5f3fc;
+    margin-bottom: 8px;
+}
+
+.question-label {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.question-label:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* === Tombol === */
+button {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* === Responsif === */
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .question-img {
+        max-height: 160px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}
+
+/* animation */
+.fade {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rating-options {
+    display: flex;
+    flex-wrap: wrap;
+    /* biar tetap rapi kalau layar kecil */
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background-color: #f6f6f6;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: pointer;
+    width: 15%;
+}
+
+.radio-option:hover {
+    background-color: #e8e8e8;
+}
+
+.radio-option input[type="radio"] {
+    accent-color: #007bff;
+    /* warna biru */
+}

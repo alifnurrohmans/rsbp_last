@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Career Path Cybersecurity{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        nav {
+            background: rgba(15, 23, 36, 0.9);
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+
+        nav .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #00c6ff;
+        }
+
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #00c6ff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="brand">🛡️ CyberCareerPath</div>
+        <div class="links">
+            <a href="/">Beranda</a>
+            <a href="/graph_view">Peta Karir</a>
+            <a href="/all_reviews">Semua Review</a>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+
+</html>

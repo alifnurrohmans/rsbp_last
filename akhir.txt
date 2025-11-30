@@ -1,0 +1,12 @@
+1️⃣ User isi 10 soal
+2️⃣ Backend kirim hasil ke LLM → generate career + skill graph
+3️⃣ Backend simpan hasil ke Neo4j
+4️⃣ Query Neo4j semua skill → kirim ke LLM lagi → generate tempat belajar
+5️⃣ Tampilkan hasil final (career graph + resource link)
+
+1️⃣ User isi 10 soal
+2️⃣ Backend generate raw graph dengan model ai yang sudah di train
+3. hasil dari raw graph kirim ke llm untuk dptkan seed cypher buat graph neo4j
+3️⃣ simpan hasil ke Neo4j
+4️⃣ Query Neo4j semua skill → kirim ke LLM lagi → generate tempat belajar
+5️⃣ Tampilkan hasil final (career graph + resource link)

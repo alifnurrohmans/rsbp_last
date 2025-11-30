@@ -1,0 +1,71 @@
+#1. kita kan punya 10 soal itu dan setiap 1 soal merepresentasikan 1 skill yang diminati
+#2. setelah user mengisikan soal, kita buat graph cypher di neo4j dan prompt engineering dari ML untuk rekomendasi karir dan learning pathnya
+#3. lalu, kita buat graph di neo4j dari hasil itu
+#4. lalu, ktia tampilkan graph nya di front end dan hasil dari prmptnya tersebut,graph karir ini bertingkat ya : 
+resource url latihannya detail tiap dari skillnya dan subab nya
+misal : 
+networking
+-> level 1 : topologi 
+-> level 2 : wifi (url tempat belajarnya)
+-> dll 
+
+
+[User Isi 10 Soal]
+      ↓
+[ML Hitung Skor Minat per Skill]
+      ↓
+[LLM (Gemini) → Prompt Engineering Dinamis]
+      ↓
+[Neo4j: Hapus Graph Lama → Buat Graph Karir Baru]
+      ↓
+[Frontend: Tombol "Lihat Graph Karirmu"]
+      ↓
+[Tampilkan Peta Karir Interaktif]
+
+{
+  "skills": {
+    "networking": 0.92,
+    "cryptography": 0.87,
+    "web_security": 0.83,
+    "forensics": 0.64,
+    "malware_analysis": 0.52
+  }
+}
+
+jadi kalua gini, kita bisa pakai 1-5, buat suka atau tidaknya
+
+
+aku, udah coba pake ai buat hasilin graphnya, tapi kyknya bakalan kurang bagus deh, karena hal beginian tuh kalua di pake in ai buat nge generate hasil entah pake machine learning atau prompt, ngawur gitu hasilnya,mungkin yaa, ku bakal
+balik lagi buat graph lebih bagus dari awal, dll...
+
+karena inputan kita tuh basis nya pemilihan minat 1-5 (0-1) dan itu kalau di AI in kurang bagus, buat graphnya juga kurang menurutku, maybe ku bakal focus ke graph nya manual dan menyesuaikan soal dan kalau mau nanti ada 2 mode, yaitu hasil dari webnya dan mode hasil dari ai itu, 
+
+di web akan ada 2 pilihan hasi via graph seeder (1) & via machine learning (2) : 
+1. via node and graph -> prompt eng (seeder (db udah jadi) -> graph hasil -> prompt eng)
+2. via machine learning yang olah datanya dan graphnya -> prompt eng (ml -> graph hasil -> prompt eng)
+
+paling bandingin 2 itu sih nanti, dan bakal ku buat kedua fiturnya,walaupun sekrang masih nyampur, nanti bakal ku bandingin 2 itu, lebih bagus mana dari segi hasil, dll
+
+
+1. soal -> jawaban -> ml -> graph hasil -> prompt eng -> tampilkan 
+2. soal -> jawaban -> seeder dan query graph -> graph hasil -> prompt eng -> tampilkansoal -> jawaban -> ml -> graph hasil -> prompt eng -> tampilkan soal -> jawaban -> seeder dan query graph -> graph hasil -> prompt eng -> tampilkan
+
+kenapa ga hybrid aja? karena nanti kurang bagus dan lama optimasi hasilnya, apalagi bisa terjadi duplikasi
+karena di ml akan nambah" trus sedangkan sudah ada
+
+
+jadi, lebih baik pilih salah satunya gitu, kalau ml kan dia pure bakal di hapus semua node diawal dan generate graph dari awal
+lalu, kalau graph dari seeder udah dari awal dan sesuai dengan 20 soal yang dibuat ini!
+
+sisanya ya tinggal prompt engineering itu
+
+//1. ml nya harus ada kelebihan daripada manual
+//2. dari soal dan jawaban 20 terbatas itu, nnaya data set yang sesuai biar nanti ML bisa lebih bagus dari 
+// neo4j bloom, gds
+//3. refrensi 5 dari lbe, dan 10 diluar lbe if its
+
+1. Introduction
+2. related work
+3. metodologi
+4. results and discussion (bandingin juga ama yang lain kalau ada tapi ga ada)
+5. conclusion
